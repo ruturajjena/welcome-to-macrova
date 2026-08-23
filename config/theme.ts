@@ -71,7 +71,7 @@ export const theme = {
     // Apple link is a best-guess placeholder — swap for the real App Store URL.
     stores: {
       apple:
-        "https://apps.apple.com/in/app/macrova-ai-calorie-counter/id6778376235",
+        "https://apps.apple.com/us/app/macrova-ai-nutrition/id6778376235",
       google:
         "https://play.google.com/store/apps/details?id=com.ruturajjena.junkfoodtracker",
     },
