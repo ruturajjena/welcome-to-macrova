@@ -15,6 +15,13 @@ const nextConfig = {
   // existing link or search result breaks.
   trailingSlash: true,
 
+
+  async redirects() {
+    return [
+      // The old page lived at /download/; keep that URL working.
+      { source: "/download", destination: "/downloads", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
