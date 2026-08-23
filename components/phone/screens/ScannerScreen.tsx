@@ -80,7 +80,7 @@ export function ScannerScreen() {
                 </span>
                 <div>
                   <p className="text-[13px] font-bold leading-tight">{d.name}</p>
-                  <p className="text-[10px] text-accent">{d.confidence}</p>
+                  <p className="text-[10px] text-accent-strong">{d.confidence}</p>
                 </div>
               </div>
               <p className="text-[15px] font-extrabold">{d.kcal}<span className="text-[10px] font-medium text-muted"> kcal</span></p>

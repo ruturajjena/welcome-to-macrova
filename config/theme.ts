@@ -38,6 +38,15 @@ export interface FloatingCard {
   depth?: number;
 }
 
+export interface FeatureCard {
+  /** lucide-react icon name, resolved in components/ui/Icon.tsx */
+  icon: string;
+  title: string;
+  body: string;
+  /** 2 = card spans two columns on large screens */
+  span?: 2;
+}
+
 export interface WalkthroughFeature {
   id: string;
   tag?: string;
@@ -61,7 +70,8 @@ export const theme = {
     // Google Play link is the real production listing (from the live site).
     // Apple link is a best-guess placeholder — swap for the real App Store URL.
     stores: {
-      apple: "https://apps.apple.com/app/macrova",
+      apple:
+        "https://apps.apple.com/in/app/macrova-ai-calorie-counter/id6778376235",
       google:
         "https://play.google.com/store/apps/details?id=com.ruturajjena.junkfoodtracker",
     },
@@ -85,8 +95,10 @@ export const theme = {
       border: "#E7EAEC",
       ink: "#0C1418",
       muted: "#57646C",
-      faint: "#8A97A0",
-      accent: "#12B5CE", // slightly deepened for AA contrast on light bg
+      faint: "#667079", // 4.84:1 on light bg — WCAG AA
+      accent: "#12B5CE", // graphics/fills — 2.36:1, fine for non-text use
+      /** Small accent TEXT must use this: 4.52:1 on light bg (WCAG AA). */
+      "accent-strong": "#0B7F91",
       "accent-2": "#37C9A6",
       "accent-ink": "#04201F",
     },
@@ -98,8 +110,10 @@ export const theme = {
       border: "#252B34",
       ink: "#F4F7F8",
       muted: "#A6B2BC",
-      faint: "#6C7A85",
+      faint: "#7C8A95", // 5.31:1 on dark bg — WCAG AA
       accent: "#34C8E0",
+      /** Already 9.39:1 on the dark bg, so it doubles as the text accent. */
+      "accent-strong": "#34C8E0",
       "accent-2": "#7DEBC4",
       "accent-ink": "#04201F",
     },
@@ -114,11 +128,16 @@ export const theme = {
   nav: {
     links: [
       { label: "Features", href: "#features" },
-      { label: "How it works", href: "#how" },
-      { label: "Preview", href: "#preview" },
-      { label: "Reviews", href: "#reviews" },
-      { label: "FAQ", href: "#faq" },
+      { label: "AI Scanner", href: "#scanner" },
+      { label: "Insights", href: "#analytics" },
+      { label: "Meal Plans", href: "#plans" },
+      { label: "What's included", href: "#tiers" },
     ],
+    /** External app links, rendered to the right of the section links. */
+    app: {
+      dashboard: { label: "Dashboard", href: "https://app.macrova.in" },
+      login: { label: "Log in", href: "https://app.macrova.in/login" },
+    },
     cta: { label: "Download Free", href: "#download" },
   },
 
@@ -154,6 +173,13 @@ export const theme = {
 
   /* --------------------------------------- scroll-pinned feature walkthrough -- */
   // Order here == the order screens appear as you scroll the pinned section.
+  /** Header copy for the sticky scroll walkthrough (components/sections/Walkthrough). */
+  walkthroughMeta: {
+    eyebrow: "In the app",
+    headingLead: "See it",
+    headingAccent: "in action.",
+  },
+
   walkthrough: [
     {
       id: "plans",
@@ -254,32 +280,19 @@ export const theme = {
   reviews: {
     heading: "Loved by early users.",
     subhead: "Real feedback from people who ditched three apps for one.",
-    items: [
-      {
-        quote:
-          "Finally a nutrition app that doesn't make me feel like I need a degree in dietetics. The AI meal plans are genuinely useful and the photo logging is fast.",
-        name: "A",
-        role: "Early adopter",
-        tag: "Google Play Review",
-        rating: 5,
-      },
-      {
-        quote:
-          "The workout + nutrition combo in one app is exactly what I needed. I've tried five trackers — Macrova is the only one I've actually stuck with.",
-        name: "R",
-        role: "Verified user",
-        tag: "Google Play Review",
-        rating: 5,
-      },
-      {
-        quote:
-          "AI Health Lab is a feature I didn't know I needed. Seeing my weekly eating patterns laid out clearly pushed me to actually be consistent.",
-        name: "S",
-        role: "Verified user",
-        tag: "Google Play Review",
-        rating: 5,
-      },
-    ],
+    /**
+     * IMPORTANT: only real, attributable reviews belong here.
+     * While this array is empty the whole section is not rendered, so the site
+     * never claims ratings we cannot back up. To publish reviews, add entries
+     * as: { quote, name, role, tag, rating }.
+     */
+    items: [] as {
+      quote: string;
+      name: string;
+      role: string;
+      tag: string;
+      rating: number;
+    }[],
   },
 
   /* ----------------------------------------------------------------- faq -- */
@@ -361,6 +374,285 @@ export const theme = {
    * The literal content shown inside the phone's app screens. Editing these
    * changes the demo UI without touching any component mechanics.
    * ========================================================================== */
+  /* -------------------------------------------------------------- features --
+   * The 10-capability grid. `span` lets a card occupy 2 columns on desktop. */
+  features: {
+    eyebrow: "Everything in one app",
+    heading: "Ten tools. One tap.",
+    subhead:
+      "Macrova replaces the tracker, the meal planner and the gym app — and adds an AI coach that reads your data.",
+    items: [
+      {
+        icon: "ScanLine",
+        title: "AI Food Scanner",
+        body: "Point your camera at a meal. Macrova identifies it and logs calories, protein, carbs and fat in seconds.",
+        span: 2,
+      },
+      {
+        icon: "FlaskConical",
+        title: "AI Nutrition Analysis",
+        body: "Every meal is scored for quality, not just calories — so you learn what actually moves your goals.",
+      },
+      {
+        icon: "Sparkles",
+        title: "Daily Insights",
+        body: "A short, specific read on your day: what went well, what to fix tomorrow.",
+      },
+      {
+        icon: "Utensils",
+        title: "Meal Tracking",
+        body: "Breakfast to midnight snack, logged by photo, barcode or search across a global food database.",
+      },
+      {
+        icon: "Target",
+        title: "Macro Tracking",
+        body: "Personalized calorie and macro targets calculated from your body, activity and goal.",
+      },
+      {
+        icon: "Droplets",
+        title: "Water Tracking",
+        body: "Daily hydration targets with gentle reminders that fit your schedule.",
+      },
+      {
+        icon: "Apple",
+        title: "Personalized Meal Plans",
+        body: "A full week of meals built around your goal, cuisine and restrictions — with ingredients and prep steps.",
+        span: 2,
+      },
+      {
+        icon: "Dumbbell",
+        title: "Workout Plans",
+        body: "A gym split matched to your schedule, equipment and experience level.",
+      },
+      {
+        icon: "Activity",
+        title: "Smart Analytics",
+        body: "Weekly, monthly and yearly trends for calories and every macro.",
+      },
+      {
+        icon: "Flame",
+        title: "Goal Tracking",
+        body: "Streaks, progress rings and a nutrition score that reflects real consistency.",
+      },
+    ] as FeatureCard[],
+  },
+
+  /* --------------------------------------------------------------- scanner --
+   * Scroll-driven sequence for the AI food scanner. Each step lights up as the
+   * user scrolls; `screen` maps to theme.screens for the in-phone render. */
+  scanner: {
+    eyebrow: "AI Food Scanner",
+    heading: "One photo. Full breakdown.",
+    subhead:
+      "No searching a database, no guessing portions. Macrova reads the plate and does the maths.",
+    steps: [
+      {
+        icon: "Camera",
+        title: "Snap the plate",
+        body: "Point and shoot. No weighing, no lookup, no manual entry.",
+      },
+      {
+        icon: "Sparkles",
+        title: "AI identifies the meal",
+        body: "Macrova recognizes the foods and estimates portion sizes from the image.",
+      },
+      {
+        icon: "FlaskConical",
+        title: "Nutrition breakdown",
+        body: "Calories, protein, carbs and fat — plus micronutrients where we can detect them.",
+      },
+      {
+        icon: "Wand2",
+        title: "Insight, not just numbers",
+        body: "A one-line read on how the meal fits the rest of your day.",
+      },
+      {
+        icon: "Target",
+        title: "Progress updates",
+        body: "Your rings, targets and weekly score update the moment it is logged.",
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------- dashboard --
+   * Web dashboard showcase at app.macrova.in. */
+  dashboard: {
+    eyebrow: "Also on the web",
+    heading: "Your numbers, on the big screen.",
+    subhead:
+      "Sign in at app.macrova.in with the same account to explore your nutrition in full detail — no extra setup.",
+    image: "/assets/web-dash-desktop.png",
+    imageAlt:
+      "Macrova web dashboard showing daily calories, macro rings and a 14-day calorie trend chart",
+    href: "https://app.macrova.in",
+    ctaLabel: "Open the web dashboard",
+    note: "Sign in with your existing Macrova account. Accounts are created in the app.",
+    highlights: [
+      {
+        icon: "Activity",
+        title: "Deeper analytics",
+        body: "Weekly, monthly and yearly trends for calories and every macro.",
+      },
+      {
+        icon: "Sparkles",
+        title: "Insights at a glance",
+        body: "Nutrition score, healthy-eating rate, protein consistency and meal timing.",
+      },
+      {
+        icon: "Apple",
+        title: "Plans, laid out",
+        body: "Meal plans and workout splits day by day, with ingredients and sets.",
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------- mealPlans --
+   * Sample day used for the meal-plan timeline. Illustrative of real output. */
+  mealPlans: {
+    eyebrow: "AI Meal Plans",
+    heading: "A week of meals, built around you.",
+    subhead:
+      "Tell Macrova your goal, cuisine and restrictions. It writes the week — with ingredients, macros and prep steps.",
+    badge: "Premium",
+    day: [
+      {
+        slot: "Breakfast",
+        icon: "Coffee",
+        name: "Greek yogurt, berries & granola",
+        kcal: 420,
+        p: 32,
+        c: 48,
+        f: 11,
+        time: "8:00",
+      },
+      {
+        slot: "Lunch",
+        icon: "Sun",
+        name: "Grilled chicken & quinoa bowl",
+        kcal: 610,
+        p: 52,
+        c: 61,
+        f: 16,
+        time: "13:00",
+      },
+      {
+        slot: "Snack",
+        icon: "Cookie",
+        name: "Whey shake & almonds",
+        kcal: 180,
+        p: 28,
+        c: 9,
+        f: 3,
+        time: "16:30",
+      },
+      {
+        slot: "Dinner",
+        icon: "Moon",
+        name: "Salmon, sweet potato & greens",
+        kcal: 630,
+        p: 46,
+        c: 58,
+        f: 24,
+        time: "19:45",
+      },
+    ],
+  },
+
+  /* --------------------------------------------------------------- workout --
+   * Sample session for the workout timeline. */
+  workout: {
+    eyebrow: "AI Workout Plans",
+    heading: "A split that fits your week.",
+    subhead:
+      "Built from your goal, schedule, equipment and experience — then laid out set by set.",
+    badge: "Premium",
+    focus: "Push · Chest, Shoulders & Triceps",
+    duration: "52 min",
+    difficulty: "Intermediate",
+    exercises: [
+      { name: "Barbell Bench Press", sets: 4, reps: "6–8", rest: "120s" },
+      { name: "Incline Dumbbell Press", sets: 3, reps: "8–10", rest: "90s" },
+      { name: "Seated Shoulder Press", sets: 3, reps: "8–10", rest: "90s" },
+      { name: "Cable Lateral Raise", sets: 3, reps: "12–15", rest: "60s" },
+      { name: "Triceps Rope Pushdown", sets: 3, reps: "12–15", rest: "60s" },
+    ],
+  },
+
+  /* ------------------------------------------------------------- analytics --
+   * Illustrative series for the animated charts. */
+  analytics: {
+    eyebrow: "Smart Analytics",
+    heading: "Patterns you can actually act on.",
+    subhead:
+      "Macrova turns your logs into trends — so you can see what is working before the scale tells you.",
+    score: 87,
+    metrics: [
+      { label: "Healthy eating", value: 91, color: "accent" },
+      { label: "Protein consistency", value: 84, color: "mint" },
+      { label: "Meal timing", value: 78, color: "gold" },
+    ],
+    /** 14 days of calories vs a 2400 target. */
+    calories: [
+      2020, 2180, 2260, 2140, 1980, 2050, 2210, 2320, 2280, 2400, 2350, 2260,
+      2180, 2100,
+    ],
+    calorieTarget: 2400,
+    weeklyMacros: [
+      { day: "Mon", p: 148, c: 232, f: 68 },
+      { day: "Tue", p: 162, c: 210, f: 72 },
+      { day: "Wed", p: 155, c: 245, f: 64 },
+      { day: "Thu", p: 171, c: 228, f: 70 },
+      { day: "Fri", p: 143, c: 251, f: 75 },
+      { day: "Sat", p: 158, c: 262, f: 79 },
+      { day: "Sun", p: 166, c: 219, f: 66 },
+    ],
+  },
+
+  /* ----------------------------------------------------------------- tiers --
+   * Free vs Premium FEATURE comparison. Deliberately no prices: subscription
+   * options and prices are shown in-app on the purchase screen only. */
+  tiers: {
+    eyebrow: "Free & Premium",
+    heading: "Start free. Upgrade when you want the plans.",
+    subhead:
+      "Everything you need to track is free forever. Premium adds the AI meal and workout planning.",
+    priceNote:
+      "Subscription options and prices are shown in the app before you confirm. A free trial is available.",
+    plans: [
+      {
+        name: "Free",
+        tagline: "Everything you need to track.",
+        cta: "Download free",
+        featured: false,
+        features: [
+          "AI photo food logging",
+          "Personalized calorie & macro targets",
+          "Barcode scanning & global food database",
+          "Daily insights",
+          "Water tracking",
+          "Streaks & goal tracking",
+          "Web dashboard access",
+          "All 7 languages",
+        ],
+      },
+      {
+        name: "Premium",
+        tagline: "Let the AI do the planning.",
+        cta: "Start free trial in app",
+        featured: true,
+        features: [
+          "Everything in Free",
+          "AI weekly meal plans with ingredients",
+          "AI workout splits built to your schedule",
+          "AI Health Lab weekly action plans",
+          "Higher AI usage limits",
+          "Meal prep steps & shopping lists",
+          "Priority support",
+        ],
+      },
+    ],
+  },
+
   screens: {
     goal: {
       title: "Set your goal",

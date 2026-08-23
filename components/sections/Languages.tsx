@@ -20,7 +20,7 @@ export function Languages() {
         {theme.languages.list.map((lang) => (
           <Reveal key={lang.code} variants={revealUp}>
             <div className="card flex items-center gap-3 p-3.5 transition-colors hover:border-accent/40">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/12 text-[13px] font-extrabold text-accent">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/12 text-[13px] font-extrabold text-accent-strong">
                 {lang.code}
               </span>
               <div className="min-w-0">

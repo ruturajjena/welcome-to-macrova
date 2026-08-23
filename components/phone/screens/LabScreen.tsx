@@ -42,7 +42,7 @@ export function LabScreen() {
         <div className="card p-3.5">
           <div className="mb-1 flex items-center justify-between">
             <span className="text-[11px] font-semibold text-muted">{s.chart.label}</span>
-            <span className="flex items-center gap-1 rounded-full bg-accent/12 px-2 py-0.5 text-[10px] font-bold text-accent">
+            <span className="flex items-center gap-1 rounded-full bg-accent/12 px-2 py-0.5 text-[10px] font-bold text-accent-strong">
               <Icon name="TrendingUp" className="h-3 w-3" /> {s.chart.delta}
             </span>
           </div>

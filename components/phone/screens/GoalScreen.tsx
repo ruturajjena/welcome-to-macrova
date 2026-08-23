@@ -24,7 +24,7 @@ export function GoalScreen() {
       </div>
 
       <div className="flex flex-1 flex-col px-6 pt-10">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-accent">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-accent-strong">
           {s.title}
         </p>
         <h3 className="mt-2 text-[26px] font-extrabold leading-tight">

@@ -16,7 +16,7 @@ export function PlanScreen() {
 
       <div className="flex items-center justify-between px-5 pb-1 pt-4">
         <h3 className="text-[17px] font-extrabold">{s.title}</h3>
-        <button className="flex items-center gap-1 rounded-full bg-accent/12 px-2.5 py-1 text-[11px] font-semibold text-accent">
+        <button className="flex items-center gap-1 rounded-full bg-accent/12 px-2.5 py-1 text-[11px] font-semibold text-accent-strong">
           <Icon name="Sparkles" className="h-3.5 w-3.5" /> {s.regenerate}
         </button>
       </div>
@@ -62,7 +62,7 @@ export function PlanScreen() {
           <div>
             <div className="mb-2.5 flex items-center gap-2 rounded-xl bg-accent/10 px-3 py-2">
               <Icon name="Dumbbell" className="h-4 w-4 text-accent" />
-              <span className="text-[12px] font-bold text-accent">
+              <span className="text-[12px] font-bold text-accent-strong">
                 {s.workout.splitName}
               </span>
             </div>

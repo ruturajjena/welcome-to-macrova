@@ -51,7 +51,7 @@ export function Walkthrough() {
   /* ---------------------------------------------------- reduced-motion path */
   if (reduced) {
     return (
-      <section id="features" className="container-page py-20">
+      <section id="tools" className="container-page py-20">
         <Header />
         <div className="mt-12 grid items-start gap-12 lg:grid-cols-[1fr_300px]">
           <ul className="space-y-8">
@@ -73,7 +73,7 @@ export function Walkthrough() {
 
   /* ------------------------------------------------------------ pinned path */
   return (
-    <section id="features" ref={ref} style={{ height: `${FEATURES.length * 100 + 20}vh` }}>
+    <section id="tools" ref={ref} style={{ height: `${FEATURES.length * 100 + 20}vh` }}>
       <div className="sticky top-0 flex min-h-screen items-center overflow-hidden py-16">
         <div className="container-page grid w-full items-center gap-8 lg:grid-cols-2">
           {/* Left: heading + step copy + progress */}
@@ -129,10 +129,14 @@ function Header({ align = "center" }: { align?: "center" | "left" }) {
   return (
     <div className={align === "center" ? "text-center" : "text-left"}>
       <span className="eyebrow">
-        <Icon name="Wand2" className="h-3.5 w-3.5" /> Features
+        <Icon name="Wand2" className="h-3.5 w-3.5" />{" "}
+        {theme.walkthroughMeta.eyebrow}
       </span>
       <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-        Five AI tools. <span className="text-gradient">One tap.</span>
+        {theme.walkthroughMeta.headingLead}{" "}
+        <span className="text-gradient">
+          {theme.walkthroughMeta.headingAccent}
+        </span>
       </h2>
     </div>
   );
@@ -152,7 +156,7 @@ function FeatureCopy({
           <Icon name={feature.icon} className="h-5 w-5" />
         </span>
         {feature.tag && (
-          <span className="rounded-full bg-accent/12 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-accent">
+          <span className="rounded-full bg-accent/12 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-accent-strong">
             {feature.tag}
           </span>
         )}

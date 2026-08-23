@@ -27,7 +27,7 @@ export function HomeScreen() {
           <p className="text-[11px] text-muted">{s.greeting}</p>
           <p className="text-[17px] font-bold leading-tight">{s.name}</p>
         </div>
-        <div className="grid h-9 w-9 place-items-center rounded-full bg-accent/15 text-[13px] font-bold text-accent">
+        <div className="grid h-9 w-9 place-items-center rounded-full bg-accent/15 text-[13px] font-bold text-accent-strong">
           {s.name[0]}
         </div>
       </div>

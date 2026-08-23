@@ -5,8 +5,15 @@ import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import { Icon } from "@/components/ui/Icon";
 import { revealUp } from "@/lib/motion";
 
-/** Social proof — five-star review cards. */
+/**
+ * Social proof — real review cards only.
+ *
+ * Renders nothing while `theme.reviews.items` is empty so the site never shows
+ * ratings or quotes we cannot attribute to a real, verifiable review.
+ */
 export function Reviews() {
+  if (theme.reviews.items.length === 0) return null;
+
   return (
     <section id="reviews" className="container-page py-24">
       <Reveal className="mx-auto max-w-2xl text-center">

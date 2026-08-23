@@ -10,7 +10,7 @@ import theme from "@/config/theme";
 
 function AppleBadge() {
   return (
-    <svg viewBox="0 0 120 40" role="img" aria-label="Download on the App Store" className="h-[46px] w-auto">
+    <svg viewBox="0 0 120 40" aria-hidden="true" focusable="false" className="h-[46px] w-auto">
       <rect width="120" height="40" rx="8" fill="black" />
       <rect x="0.5" y="0.5" width="119" height="39" rx="7.5" fill="none" stroke="#A6A6A6" strokeOpacity="0.3" />
       <path
@@ -29,7 +29,7 @@ function AppleBadge() {
 
 function GooglePlayBadge() {
   return (
-    <svg viewBox="0 0 135 40" role="img" aria-label="Get it on Google Play" className="h-[46px] w-auto">
+    <svg viewBox="0 0 135 40" aria-hidden="true" focusable="false" className="h-[46px] w-auto">
       <rect width="135" height="40" rx="8" fill="black" />
       <rect x="0.5" y="0.5" width="134" height="39" rx="7.5" fill="none" stroke="#A6A6A6" strokeOpacity="0.3" />
       <path fill="#00D2FF" d="M14.4 11.2c-.24.25-.38.64-.38 1.15v15.3c0 .5.14.9.38 1.15l.05.05 8.57-8.57v-.2l-8.57-8.58-.05.05z" />
@@ -61,7 +61,7 @@ export function StoreBadges({
         href={theme.brand.stores.apple}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Download Macrova on the Apple App Store"
+        aria-label="Download on the App Store"
         whileHover={{ y: -3 }}
         whileTap={{ scale: 0.97 }}
         className="rounded-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -72,7 +72,7 @@ export function StoreBadges({
         href={theme.brand.stores.google}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Get Macrova on Google Play"
+        aria-label="Get it on Google Play"
         whileHover={{ y: -3 }}
         whileTap={{ scale: 0.97 }}
         className="rounded-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

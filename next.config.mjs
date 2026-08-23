@@ -1,14 +1,44 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static export so this can deploy anywhere the current macrova.in static site does
-  // (GitHub Pages, Netlify, etc.). Produces a fully static `out/` folder.
-  output: "export",
   reactStrictMode: true,
+  poweredByHeader: false,
+
+  // Deployed on Vercel, so we keep the Next.js image pipeline (AVIF/WebP +
+  // responsive srcset). This replaced the old `output: "export"` setup that was
+  // needed for GitHub Pages and forced `unoptimized: true`.
   images: {
-    // Required for `output: export` — we ship no bitmap assets anyway (phone is CSS/SVG).
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [400, 640, 828, 1080, 1200, 1600, 1920],
   },
-  trailingSlash: true, // keep /privacy/ and /support/ style URLs consistent with the live site
+
+  // Keeps /privacy/ and /support/ URLs identical to the live site so no
+  // existing link or search result breaks.
+  trailingSlash: true,
+
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+      {
+        source: "/assets/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

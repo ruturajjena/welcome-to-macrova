@@ -26,6 +26,7 @@ const config: Config = {
         muted: "rgb(var(--c-muted-rgb) / <alpha-value>)",
         faint: "rgb(var(--c-faint-rgb) / <alpha-value>)",
         accent: "rgb(var(--c-accent-rgb) / <alpha-value>)",
+        "accent-strong": "rgb(var(--c-accent-strong-rgb) / <alpha-value>)",
         "accent-2": "rgb(var(--c-accent-2-rgb) / <alpha-value>)",
         "accent-ink": "rgb(var(--c-accent-ink-rgb) / <alpha-value>)",
       },

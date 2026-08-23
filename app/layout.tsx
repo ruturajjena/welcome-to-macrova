@@ -31,11 +31,20 @@ export const metadata: Metadata = {
     title: theme.seo.title,
     description: theme.seo.description,
     locale: "en_US",
+    images: [
+      {
+        url: "/assets/web-dash-desktop.png",
+        width: 2880,
+        height: 1800,
+        alt: theme.seo.ogImageAlt,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: theme.seo.title,
     description: theme.seo.description,
+    images: ["/assets/web-dash-desktop.png"],
   },
   robots: { index: true, follow: true },
   category: "Health & Fitness",
@@ -50,22 +59,59 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-/* SoftwareApplication (mobile app) structured data for rich results / AI search */
+/* ------------------------------------------------------------------ schema --
+ * Full @graph so search engines and AI answer engines can resolve Macrova as an
+ * entity: the organisation, the site, the app, and the FAQ. Mirrors the FAQ
+ * copy rendered on the page (Google requires visible parity).
+ * -------------------------------------------------------------------------- */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: theme.brand.name,
-  applicationCategory: "HealthApplication",
-  operatingSystem: "iOS, Android",
-  url,
-  description: theme.seo.description,
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
-  featureList: theme.walkthrough.map((f) => f.title),
-  inLanguage: theme.languages.list.map((l) => l.code),
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${url}/#organization`,
+      name: theme.brand.name,
+      url,
+      logo: `${url}/assets/logo.png`,
+      sameAs: [
+        theme.brand.stores.google,
+        theme.brand.stores.apple,
+        ...theme.brand.social.map((s) => s.href),
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${url}/#website`,
+      url,
+      name: theme.brand.name,
+      description: theme.seo.description,
+      publisher: { "@id": `${url}/#organization` },
+      inLanguage: "en",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${url}/#app`,
+      name: theme.brand.name,
+      applicationCategory: "HealthApplication",
+      operatingSystem: "iOS, Android",
+      url,
+      downloadUrl: theme.brand.stores.google,
+      description: theme.seo.description,
+      publisher: { "@id": `${url}/#organization` },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      featureList: theme.features.items.map((f) => f.title),
+      inLanguage: theme.languages.list.map((l) => l.code),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${url}/#faq`,
+      mainEntity: theme.faq.items.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
 };
 
 export default function RootLayout({

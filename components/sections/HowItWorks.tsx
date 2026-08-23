@@ -33,7 +33,7 @@ export function HowItWorks() {
               >
                 <Icon name={step.icon} className="h-6 w-6" />
               </motion.div>
-              <span className="mt-4 inline-block text-[12px] font-bold uppercase tracking-wider text-accent">
+              <span className="mt-4 inline-block text-[12px] font-bold uppercase tracking-wider text-accent-strong">
                 Step {i + 1}
               </span>
               <h3 className="mt-1 text-lg font-bold">{step.title}</h3>

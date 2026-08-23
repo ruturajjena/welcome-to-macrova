@@ -57,7 +57,7 @@ export function SuccessScreen({ animate = true }: { animate?: boolean }) {
             </motion.div>
           </div>
 
-          <span className="mt-6 rounded-full bg-accent/12 px-3 py-1 text-[12px] font-bold text-accent">
+          <span className="mt-6 rounded-full bg-accent/12 px-3 py-1 text-[12px] font-bold text-accent-strong">
             {s.badge}
           </span>
           <h3 className="mt-3 text-[24px] font-extrabold leading-tight">{s.title}</h3>
