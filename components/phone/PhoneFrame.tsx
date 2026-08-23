@@ -12,12 +12,15 @@ export function PhoneFrame({
   scale = 1,
   className = "",
   glare = true,
+  island = true,
   label,
 }: {
   children: React.ReactNode;
   scale?: number;
   className?: string;
   glare?: boolean;
+  /** Real screenshots ship their own status bar — pass false to hide ours. */
+  island?: boolean;
   label?: string;
 }) {
   return (
@@ -40,7 +43,9 @@ export function PhoneFrame({
               {children}
 
               {/* Dynamic island */}
-              <div className="pointer-events-none absolute left-1/2 top-[10px] z-30 h-[26px] w-[86px] -translate-x-1/2 rounded-full bg-black" />
+              {island && (
+                <div className="pointer-events-none absolute left-1/2 top-[10px] z-30 h-[26px] w-[86px] -translate-x-1/2 rounded-full bg-black" />
+              )}
 
               {/* Glossy diagonal reflection */}
               {glare && (

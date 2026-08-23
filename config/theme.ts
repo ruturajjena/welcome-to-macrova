@@ -266,14 +266,48 @@ export const theme = {
   preview: {
     heading: "A closer look at Macrova.",
     caption: "A clean, intelligent tracker designed to feel effortless.",
-    // Which screens scroll by in the marquee reel, with a small caption each.
+    /**
+     * Real device screenshots captured from the shipped app — not mockups or
+     * re-creations. Files live in /public/assets. Captures are 1080×2340 /
+     * 1206×2622, the same aspect as PhoneFrame's screen, so nothing is cropped.
+     */
     reel: [
-      { screen: "home", label: "Daily Blueprint" },
-      { screen: "scanner", label: "AI Scanner" },
-      { screen: "plan", label: "AI Plan" },
-      { screen: "lab", label: "AI Health Lab" },
-      { screen: "goal", label: "Set your goal" },
-    ] as { screen: ScreenKey; label: string }[],
+      {
+        src: "/assets/phone-hero-center.png",
+        label: "Daily Blueprint",
+        alt: "Macrova home screen showing daily calorie and macro targets with an AI explanation",
+      },
+      {
+        src: "/assets/shot-2.png",
+        label: "AI Scanner",
+        alt: "Macrova analysing a photo of a breakfast plate to identify the food",
+      },
+      {
+        src: "/assets/shot-1.png",
+        label: "Nutrition detail",
+        alt: "Macrova nutrition breakdown for a whey protein shake including vitamins and minerals",
+      },
+      {
+        src: "/assets/feat-plans.png",
+        label: "AI Workout Plan",
+        alt: "Macrova AI workout plan showing a pull session with sets, reps and rest",
+      },
+      {
+        src: "/assets/shot-4.png",
+        label: "AI Health Lab",
+        alt: "Macrova AI Health Lab showing period overview and macro averages against target",
+      },
+      {
+        src: "/assets/shot-3.png",
+        label: "Insights",
+        alt: "Macrova insights screen showing eating pattern analysis and AI recommendations",
+      },
+      {
+        src: "/assets/phone-hindi.png",
+        label: "7 languages",
+        alt: "Macrova app interface shown in Hindi",
+      },
+    ] as { src: string; label: string; alt: string }[],
   },
 
   /* ------------------------------------------------------------- reviews -- */
