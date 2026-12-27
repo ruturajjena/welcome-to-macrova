@@ -1,51 +1,39 @@
-import { SmoothScroll } from "@/components/ui/SmoothScroll";
-import { Nav } from "@/components/sections/Nav";
-import { Hero } from "@/components/sections/Hero";
-import { Stats } from "@/components/sections/Stats";
-import { Features } from "@/components/sections/Features";
-import { AIScanner } from "@/components/sections/AIScanner";
-import { Walkthrough } from "@/components/sections/Walkthrough";
-import { Analytics } from "@/components/sections/Analytics";
-import { DashboardPreview } from "@/components/sections/DashboardPreview";
-import { MealPlans } from "@/components/sections/MealPlans";
-import { WorkoutPlans } from "@/components/sections/WorkoutPlans";
-import { Tiers } from "@/components/sections/Tiers";
-import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Languages } from "@/components/sections/Languages";
-import { PreviewReel } from "@/components/sections/PreviewReel";
-import { Reviews } from "@/components/sections/Reviews";
-import { FAQ } from "@/components/sections/FAQ";
-import { DownloadCTA } from "@/components/sections/DownloadCTA";
-import { Footer } from "@/components/sections/Footer";
+import { Day } from "@/components/Day";
+import { Download } from "@/components/Download";
+import { Faq } from "@/components/Faq";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/Hero";
+import { Insights } from "@/components/Insights";
+import { Languages } from "@/components/Languages";
+import { Looks } from "@/components/Looks";
+import { Nav } from "@/components/Nav";
+import { PaletteProvider } from "@/components/Palette";
+import { Plans } from "@/components/Plans";
+import { Scan } from "@/components/Scan";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { Tiers } from "@/components/Tiers";
+import { Train } from "@/components/Train";
 
-/**
- * Page order tells the story: hook → proof → capability → how the AI works →
- * where you see it → what you get → how to start.
- */
+/** Log it, learn from it, plan it, make it yours. */
 export default function Home() {
   return (
-    <>
+    <PaletteProvider>
       <SmoothScroll />
       <Nav />
       <main>
         <Hero />
-        <Stats />
-        <Features />
-        <AIScanner />
-        <Walkthrough />
-        <Analytics />
-        <DashboardPreview />
-        <MealPlans />
-        <WorkoutPlans />
-        <HowItWorks />
-        <Tiers />
+        <Day />
+        <Scan />
+        <Train />
+        <Insights />
+        <Plans />
+        <Looks />
         <Languages />
-        <PreviewReel />
-        <Reviews />
-        <FAQ />
-        <DownloadCTA />
+        <Tiers />
+        <Faq />
+        <Download />
       </main>
       <Footer />
-    </>
+    </PaletteProvider>
   );
 }

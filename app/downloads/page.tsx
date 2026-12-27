@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import theme from "@/config/theme";
-import { StoreBadges } from "@/components/ui/StoreBadges";
+import { Stores } from "@/components/Stores";
 import { IpadRedirect } from "./IpadRedirect";
 
 /**
@@ -18,8 +18,7 @@ import { IpadRedirect } from "./IpadRedirect";
  */
 export const metadata: Metadata = {
   title: "Download Macrova",
-  description:
-    "Download Macrova — AI nutrition, calorie and workout tracker. Get it on the App Store or Google Play.",
+  description: "Get Macrova, the AI calorie and macro tracker, on the App Store or Google Play.",
   alternates: { canonical: "/downloads/" },
 };
 
@@ -49,30 +48,19 @@ export default function DownloadsPage() {
           on the client via touch points. */}
       <IpadRedirect iosUrl={theme.brand.stores.apple} />
 
-      <div className="w-full max-w-md text-center">
-        <Image
-          src="/assets/logo-mark.png"
-          alt=""
-          width={72}
-          height={72}
-          priority
-          className="mx-auto rounded-[24%]"
-        />
+      <div className="w-full max-w-xl text-center">
+        <Image src="/assets/v3/logo.png" alt="" width={72} height={72} priority className="mx-auto rounded-full" />
 
-        <h1 className="mt-6 text-3xl font-extrabold tracking-tight">
-          Download Macrova
-        </h1>
-        <p className="mt-3 text-muted">
-          {theme.brand.tagline}. Choose your platform:
-        </p>
+        <h1 className="title mt-7">Download Macrova</h1>
+        <p className="mt-4 text-[color:var(--muted)]">{theme.brand.tagline}. Choose your phone.</p>
 
         <div className="mt-8 flex justify-center">
-          <StoreBadges className="justify-center" />
+          <Stores className="justify-center" />
         </div>
 
         <p className="mt-10 text-[13px]">
-          <Link href="/" className="text-muted transition-colors hover:text-ink">
-            ← Back to macrova.in
+          <Link href="/" className="font-semibold underline underline-offset-4">
+            Back to macrova.in
           </Link>
         </p>
       </div>

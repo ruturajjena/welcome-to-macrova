@@ -1,19 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 import theme from "@/config/theme";
 import { themeCss } from "@/lib/cssVars";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
+const archivo = Archivo({
+  subsets: ["latin", "latin-ext"],
   display: "swap",
-  variable: "--font-sans",
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
-/* ---------------------------------------------------------------- SEO ------
- * All copy comes from theme.seo. Keep the existing macrova.in title/description
- * intent so search rankings don't regress. Edit strings in config/theme.ts.
- * -------------------------------------------------------------------------- */
+/* SEO copy comes from theme.seo in config/theme.ts. */
 const url = theme.brand.domain;
 
 export const metadata: Metadata = {
@@ -33,9 +31,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/assets/web-dash-desktop.png",
-        width: 2880,
-        height: 1800,
+        url: theme.seo.ogImage,
+        width: 1200,
+        height: 630,
         alt: theme.seo.ogImageAlt,
       },
     ],
@@ -44,17 +42,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: theme.seo.title,
     description: theme.seo.description,
-    images: ["/assets/web-dash-desktop.png"],
+    images: [theme.seo.ogImage],
   },
   robots: { index: true, follow: true },
   category: "Health & Fitness",
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: theme.colors.light.bg },
-    { media: "(prefers-color-scheme: dark)", color: theme.colors.dark.bg },
-  ],
+  themeColor: "#08080a",
   width: "device-width",
   initialScale: 1,
 };
@@ -72,12 +67,8 @@ const jsonLd = {
       "@id": `${url}/#organization`,
       name: theme.brand.name,
       url,
-      logo: `${url}/assets/logo.png`,
-      sameAs: [
-        theme.brand.stores.google,
-        theme.brand.stores.apple,
-        ...theme.brand.social.map((s) => s.href),
-      ],
+      logo: `${url}/assets/v3/logo.png`,
+      sameAs: [theme.brand.stores.google, theme.brand.stores.apple, ...theme.brand.social.map((s) => s.href)],
     },
     {
       "@type": "WebSite",
@@ -99,7 +90,7 @@ const jsonLd = {
       description: theme.seo.description,
       publisher: { "@id": `${url}/#organization` },
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      featureList: theme.features.items.map((f) => f.title),
+      featureList: [...theme.tiers.free.items, ...theme.tiers.premium.items],
       inLanguage: theme.languages.list.map((l) => l.code),
     },
     {
@@ -114,22 +105,22 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
-        {/* Theme colour variables generated from config/theme.ts */}
+        {/* Palette variables generated from config/theme.ts */}
         <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <noscript>
+          <style
+            dangerouslySetInnerHTML={{
+              __html: ".line > span { transform: none !important } .day, .scan, .plans { height: auto !important }",
+            }}
+          />
+        </noscript>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className="font-sans antialiased">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
