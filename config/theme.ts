@@ -253,7 +253,7 @@ export const theme = {
       },
       {
         q: "What happens to my data?",
-        a: "Macrova never sells your personal information. AI features send the details they need to Google Gemini, only after you agree, and you can turn this off at any time in the app. You can also delete your account from the app. The privacy policy has the full details.",
+        a: "Macrova never sells your personal information. AI features send the details they need to Anthropic (Claude) or Google (Gemini), only after you agree, and you can turn this off at any time in the app. You can also delete your account from the app. The privacy policy has the full details.",
       },
     ],
   },
